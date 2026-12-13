@@ -1,0 +1,24 @@
+[package]
+name = "monero-pq"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "the hybrid X25519 and ML-KEM-768 envelope of the monero library ecosystem, with the conformance vectors of the program"
+
+[dependencies]
+oqs = { version = "0.11", default-features = false, features = ["kems", "std", "hqc"] }
+ml-kem = { version = "0.2", features = ["std", "zeroize", "deterministic"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+aes-gcm = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+zeroize = "1"
+rand_core = { version = "0.6", features = ["getrandom"] }
+kem = "=0.3.0-pre.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+ml-dsa = "0.1"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+
+[dev-dependencies]

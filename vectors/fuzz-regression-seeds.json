@@ -1,0 +1,9 @@
+{
+  "kind": "fuzz-regression-seeds",
+  "seeds": [
+    20261209
+  ],
+  "provenance": {
+    "note": "the walk's recorded history: every seed that ever heard a break joins this list before its fix lands, and the list never shrinks -- the append-only discipline the plan's third move names. each seed replays green in every run; a seed that hears a new break after a change means the change found a branch the history held silent"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "monero-pq-conformance-typescript",
+  "version": "0.1.0",
+  "private": true,
+  "description": "the typescript consumer of the monero pq conformance corpus: the vectors parse, the fields hold, the lengths pin, and the constant-time comparison is the documented trap it always is in this platform",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,13 @@
+name: monero_pq_conformance
+description: >-
+  the dart runner of the monero pq conformance corpus: the same vector files every
+  language of the program holds, consumed through the FFI boundary to the C ABI of
+  the hybrid envelope -- the boundary a dart consumer of the monero libraries takes.
+version: 0.1.0
+environment:
+  sdk: ^3.0.0
+dependencies:
+  ffi: ^2.1.0
+
+dev_dependencies:
+  test: ^1.25.0
