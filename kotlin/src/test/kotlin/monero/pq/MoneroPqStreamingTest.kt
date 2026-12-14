@@ -93,7 +93,7 @@ class MoneroPqStreamingTest {
         tampered[tampered.size - 1] = (tampered[tampered.size - 1].toInt() xor 1).toByte()
         val opener = MoneroPqStreaming.openStream(sealer.header(), recipient, theAad())
         // the exact class and the exact message: the JDK's own bad-tag exception must not
-        // escape and tell whether the chunk's index matched -- the wave-6 red team's finding
+        // escape and tell whether the chunk's index matched
         val failure = assertFailsWith<java.security.GeneralSecurityException> {
             opener.openChunk(tampered)
         }

@@ -84,9 +84,8 @@ object MoneroPq {
      * holds. The narrowing happens in one place, [MoneroPqKeyPair.senderKey], which only the
      * key's owner can call, since only the owner holds the pair.
      *
-     * This is the typestate pass the plan's fourth move names: the lifecycle encoded in
-     * types, the keys unreadable by default. The honest boundary, which the round-two red
-     * team's finding restated: the narrowing is opt-in -- a program that holds the pair
+     * The lifecycle is encoded in
+     * types: the keys unreadable by default. The honest boundary: the narrowing is opt-in -- a program that holds the pair
      * still reads its private halves, and the pair-based seal remains public for the
      * callers that own their pairs. What the type guarantees is narrower and true: a
      * program that holds only a [MoneroPqSenderKey] -- the value a server passes to
@@ -136,7 +135,7 @@ object MoneroPq {
         val x25519PublicBytes = ephemeralPair.public.encoded
         val mlkemCiphertext = encapsulation.encapsulation
         // the version byte joins the authentication: the registry binds its own selector
-        // into every core envelope's tag, the consistency the deep review's phase 0.1 asks
+        // into every core envelope's tag
         cipher.updateAAD(byteArrayOf(VERSION.toByte()))
         cipher.updateAAD(aad)
         cipher.updateAAD(x25519PublicBytes)
@@ -918,15 +917,14 @@ object MoneroPq {
      */
     fun encryptWithSuites(plaintext: ByteArray, recipient: MoneroPqKeyPair, suites: MoneroPqSuiteList, aad: ByteArray = ByteArray(0)): ByteArray {
         // the seal writes the first entry's shape, so a list that drops the first version
-        // refuses at the seal rather than sealing an envelope its own reader rejects: the
-        // round-two red team's finding that a [3]-only session sealed then refused its own
-        // envelopes, theShrunkListRefuses passing for the wrong reason
+        // refuses at the seal rather than sealing an envelope its own reader rejects: a
+        // [3]-only session seals an envelope its own reader refuses
         require(VERSION in suites.versions()) { "the suite list holds the first entry's version, which this seal writes" }
         // the first entry's envelope, the list bound in: the derived binding is the
         // length-prefixed aad with the list's canonical bytes poured after it. the length
-        // prefix is the injectivity the round-two red team's attack proved the bare
-        // concatenation lacks: a seal under the list [3] with the aad {0x02} once opened
-        // under the list [1, 3] with the empty aad, because both bound the same bytes
+        // prefix is the injectivity the bare concatenation lacks: a seal under the list [3]
+        // with the aad {0x02} would otherwise open under the list [1, 3] with the empty
+        // aad, because both bind the same bytes
         // [0x02, 0x01, 0x03] -- the prefix makes the boundary between the caller's aad and
         // the list's encoding a fact of the bytes, not a coincidence of the values
         return encrypt(plaintext, recipient, suitesBinding(suites, aad))
@@ -1172,7 +1170,7 @@ object MoneroPq {
         } catch (failure: Exception) {
             // the seal's failures answer the same uniform rejection the open's do: a caller
             // must not tell a bad key from a bad cipher from a full pool by the exception's
-            // type -- the process red team found this side still rethrowing
+            // type
             payloadKey?.fill(0)
             failUniform()
         }
@@ -1192,9 +1190,7 @@ object MoneroPq {
         aad: ByteArray = ByteArray(0),
     ): ByteArray {
         // the decryption's secrets, held where the failure path can reach them: the wipe is
-        // the standing order, and a local scoped to the try would escape the catch's reach --
-        // the process red team found the earlier placeholder empty, which was worse than no
-        // wipe because it carried the name
+        // the standing order, and a local scoped to the try would escape the catch's reach
         var pqSecret: ByteArray? = null
         var classicalSecret: ByteArray? = null
         var wrapKey: ByteArray? = null
@@ -1260,9 +1256,8 @@ object MoneroPq {
             return plaintext
         } catch (failure: Exception) {
             // every failure answers the one uniform rejection: the JDK's own bad-tag
-            // exception must not escape with its distinguishable type and message, which
-            // the wave-6 red team found this reader doing -- the v1's catch-all is the
-            // pattern the registry holds. the secrets wipe here too: the failure path is
+            // exception must not escape with its distinguishable type and message: the v1's
+            // catch-all is the pattern the registry holds. the secrets wipe here too: the failure path is
             // the one the standing order names
             pqSecret?.fill(0)
             classicalSecret?.fill(0)
@@ -1277,13 +1272,12 @@ object MoneroPq {
      * caller's to name at the wrap -- the seal binds each position's AAD -- because the
      * recipient list's order is attacker-controlled otherwise: without the position in the
      * binding, an attacker who reorders the entries or replaces one recipient's entry with
-     * another's changes who opens at which position without detection, which the wave-6
-     * red team demonstrated. */
+     * another's changes who opens at which position without detection. */
     private fun buildMultiRecipientAad(count: Int, aad: ByteArray, position: Int? = null): ByteArray {
         // the aad's length rides first: the one discipline the suite list's fix taught, so no
         // caller's aad can masquerade as the count or the position by its byte shape. the
         // version byte rides before it: this entry's selector reaches the tag like every
-        // core entry's does, the red team's phase 0.1 finding closed
+        // core entry's does
         val out = java.io.ByteArrayOutputStream()
         out.write(MULTI_RECIPIENT_VERSION)
         out.write(aad.size ushr 24)

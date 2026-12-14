@@ -170,7 +170,7 @@ class MoneroPqRegistryCompatFixtureDump {
             seedHex.substring(it * 2, it * 2 + 2).toInt(16).toByte()
         }
         // the explicit prng, not the platform's native source: setSeed only supplements
-        // there, so the fixtures' keys rotated on every re-dump -- the auditor's finding.
+        // there, so the fixtures' keys rotated on every re-dump -- the audit's finding.
         // this instance's seed wholly controls its stream, which a test vector wants
         val random = java.security.SecureRandom.getInstance("SHA1PRNG")
         random.setSeed(seed)

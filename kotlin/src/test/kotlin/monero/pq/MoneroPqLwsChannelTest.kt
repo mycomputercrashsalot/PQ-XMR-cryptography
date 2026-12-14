@@ -28,7 +28,7 @@ class MoneroPqLwsChannelTest {
         MoneroPqLwsChannel.enabled = false
         try {
             // the family's uniform failure class: the flag's refusal matches every
-            // other entry point's, the auditor's consistency note
+            // other entry point's
             assertFailsWith<GeneralSecurityException> {
                 MoneroPqLwsChannel.deriveChannelSessionKey(ByteArray(32), ByteArray(32), binding)
             }

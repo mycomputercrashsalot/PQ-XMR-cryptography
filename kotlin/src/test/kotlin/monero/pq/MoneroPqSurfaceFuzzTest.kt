@@ -162,7 +162,7 @@ class MoneroPqSurfaceFuzzTest {
                 MoneroPq.decrypt(mutated, recipient) // may reject or (rarely) open -- either is fine
             } catch (failure: java.security.GeneralSecurityException) {
                 // the uniform failure's message and class, asserted on every rejection the
-                // walk hears -- the wave-6 red team's finding was a subclass escaping
+                // walk hears -- the review's finding was a subclass escaping
                 if (failure.message != "the envelope did not open" ||
                     failure.javaClass != java.security.GeneralSecurityException::class.java) {
                     throw AssertionError("the envelope's rejection escaped the uniform failure: ${failure.javaClass.simpleName}: ${failure.message}", failure)

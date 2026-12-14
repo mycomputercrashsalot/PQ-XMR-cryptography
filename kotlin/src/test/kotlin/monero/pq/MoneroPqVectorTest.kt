@@ -290,7 +290,7 @@ class MoneroPqVectorTest {
         // the positive control comes first -- the unmutated rebuild must answer the signed
         // digest exactly, proving the rebuild is the same derivation and not a structure
         // that differs from the signed one by construction (which would make the mutation
-        // vacuous, the finding the broad process red team made)
+        // vacuous, the finding the negative-battery review made)
         val theDomain = "MoneroPq-conformance-corpus-manifest-v1".toByteArray(Charsets.US_ASCII)
         fun manifestOf(directory: java.nio.file.Path): ByteArray {
             // the dump's own rule, exactly: the count and each length-prefixed path and
@@ -316,7 +316,7 @@ class MoneroPqVectorTest {
         // the positive control FIRST, on the unmutated copy: the rebuild answers the signed
         // digest exactly, proving the derivation is the same one -- only then does the
         // mutation carry meaning, because a rebuild that differed by construction would
-        // make the negative vacuous (the broad process red team's finding)
+        // make the negative vacuous (the negative-battery review's finding)
         org.junit.jupiter.api.Assertions.assertArrayEquals(signed, digestOf(manifestOf(temp)),
             "the faithful rebuild answers the signed digest -- the derivation is the same one")
 
@@ -336,7 +336,7 @@ class MoneroPqVectorTest {
 
     @Test
     fun testTheMultiRecipientFixtureVectorPasses() {
-        // the wave-6 shape in the corpus at last: one payload sealed to two fixed
+        // the multi-recipient shape in the corpus at last: one payload sealed to two fixed
         // recipients, every position opening to the same plaintext
         val loader = java.lang.Thread.currentThread().contextClassLoader ?: MoneroPqVectorTest::class.java.classLoader
         val urls = loader.getResources("pq/vectors")

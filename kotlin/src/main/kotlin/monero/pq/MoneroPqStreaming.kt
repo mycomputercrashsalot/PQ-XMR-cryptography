@@ -226,8 +226,8 @@ object MoneroPqStreaming {
         } catch (failure: Exception) {
             // the one uniform failure, the catch-all the v1 holds: the JDK's raw
             // AEADBadTagException must not escape and tell the caller whether the chunk's
-            // index matched the opener's position -- which the wave-6 red team found this
-            // reader doing. the chunk key wipes here too: the failure path is a path
+            // index matched the opener's position. the chunk key wipes here too: the
+            // failure path is a path
             chunkKey?.fill(0)
             throw java.security.GeneralSecurityException("the stream did not open")
         }
@@ -236,8 +236,7 @@ object MoneroPqStreaming {
     /** The per-chunk key: a double-HMAC construction over the seed with the chunk's index
      * as the info -- extract with the seed, expand with the extracted block. Not the
      * HKDF of the named standard, but the same shape: two HMAC-SHA-256 passes, the first
-     * mixing the seed with the index, the second deriving the block from the mix. The
-     * honest name, which the wave-6 red team asked for. */
+     * mixing the seed with the index, the second deriving the block from the mix. */
     private fun deriveChunkKey(seed: ByteArray, index: Long): ByteArray {
         val info = ByteArray(8)
         for (shift in 56 downTo 0 step 8) {

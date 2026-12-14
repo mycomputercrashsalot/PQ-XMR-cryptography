@@ -36,9 +36,9 @@ class MoneroPqEntropyAuditTest {
             assertEquals(12, length)
             val nonce = ByteArray(12).also { input.read(it) }
             assertTrue(nonce.any { it != 0.toByte() }, "no nonce is the all-zero state")
-            // the full twelve bytes as the identity: the round-two red team's finding was
-            // that the eight-byte long never examined the last four -- a frozen or counter
-            // tail would pass -- so the check holds the whole nonce
+            // the full twelve bytes as the identity: an eight-byte check never examines the
+            // last four, where a frozen or counter tail would pass -- the check holds the
+            // whole nonce
             assertTrue(nonces.add(nonce.toList()), "a thousand nonces hold no repeat, all twelve bytes")
         }
     }

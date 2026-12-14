@@ -138,7 +138,7 @@ class MoneroPqMultiRecipientTest {
     fun testTheDuplicatedRecipientOpensBothPositions() {
         // the same recipient twice: the fixed wrap nonce is safe because each wrap runs its
         // own encapsulation with FIPS 203's fresh random coins, so the two wrap keys differ
-        // and the nonce never repeats under one key -- the wave-6 red team probed this and
+        // and the nonce never repeats under one key -- the review probed this and
         // found no two-time-pad signature, and this test pins it
         val recipient = MoneroPq.generateKeyPair()
         val envelope = MoneroPq.encryptMultiRecipient(thePayload(), listOf(recipient, recipient), theAad())
@@ -152,7 +152,7 @@ class MoneroPqMultiRecipientTest {
     fun testTheReorderedEntriesDoNotOpen() {
         // the recipient list's order is part of the seal: an attacker who swaps the two
         // entries changes who opens at which position, and the position's binding in the
-        // wrap's associated data answers the uniform failure -- the wave-6 red team's
+        // wrap's associated data answers the uniform failure -- the review's
         // reorder attack, closed
         val first = MoneroPq.generateKeyPair()
         val second = MoneroPq.generateKeyPair()
@@ -184,7 +184,7 @@ class MoneroPqMultiRecipientTest {
 
     @Test
     fun testTheTamperedPayloadAnswersTheExactUniformMessage() {
-        // the wave-6 red team found the JDK's own bad-tag exception escaping this reader;
+        // the review found the JDK's own bad-tag exception escaping this reader;
         // the pin is the exact class and the exact message on every fault
         val recipients = listOf(MoneroPq.generateKeyPair())
         val envelope = MoneroPq.encryptMultiRecipient(thePayload(), recipients, theAad())

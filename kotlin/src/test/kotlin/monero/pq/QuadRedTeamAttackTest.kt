@@ -16,13 +16,13 @@ import org.bouncycastle.pqc.crypto.hqc.HQCKEMExtractor
 
 /**
  * The red-team attacks against the four-way combiner, run inline after three dispatched
- * red teamers ran out of room without landing a report. Each test names the attack it
+ * review passed without landing a report. Each test names the attack it
  * answers, and every one holds a finding or a proof the claim survived.
  */
 class QuadRedTeamAttackTest {
 
-    private val payload = "the payload of the red team".toByteArray()
-    private val aad = "the red team binding".toByteArray()
+    private val payload = "the payload under attack".toByteArray()
+    private val aad = "the attack binding".toByteArray()
 
     private fun expectUniform(block: () -> Unit) {
         val e = kotlin.test.assertFailsWith<GeneralSecurityException> { block() }

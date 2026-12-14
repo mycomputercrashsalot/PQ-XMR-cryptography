@@ -78,7 +78,7 @@ class MoneroPqSuiteListTest {
     fun theShrunkListRefuses() {
         // the session that removed a suite: the envelope sealed under the wider list fails.
         // the honest reason is the version check -- the envelope's own byte names 1, the
-        // narrow list dropped it -- which the round-two red team named; the binding would
+        // narrow list dropped it -- which the delimiter-confusion review named; the binding would
         // refuse it too, but the parse answers first, and both answers are the one failure
         val recipient = pair()
         val wideList = MoneroPq.suiteListOf(1, 3)
@@ -113,7 +113,7 @@ class MoneroPqSuiteListTest {
 
     @Test
     fun theDelimiterConfusionAttackRefuses() {
-        // the round-two red team's executed attack, held as a regression: a seal under the
+        // the executed delimiter-confusion attack, held as a regression: a seal under the
         // list [3] with the aad {0x02} once opened under the list [1, 3] with the empty aad,
         // because the bare concatenation bound the same bytes [0x02, 0x01, 0x03]. the
         // length-prefixed binding makes the boundary a fact of the bytes; the attack now
