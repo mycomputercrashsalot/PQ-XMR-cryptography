@@ -7,7 +7,10 @@ description = "the post-quantum envelope registry of the monero library ecosyste
 keywords = ["monero", "post-quantum", "ml-kem", "cryptography", "hybrid"]
 
 [dependencies]
-oqs = { version = "0.11", default-features = false, features = ["kems", "std", "hqc"] }
+# the sigs feature keeps the OQS_SIG type fully resolved in the generated bindings;
+# without it the ci's libclang emits a layout assertion on a placeholder size and the
+# build fails at const-eval. this crate seals with the kems; the sigs compile alongside
+oqs = { version = "0.11", default-features = false, features = ["kems", "std", "hqc", "sigs"] }
 ml-kem = { version = "0.2", features = ["std", "zeroize", "deterministic"] }
 x25519-dalek = { version = "2", features = ["static_secrets"] }
 aes-gcm = "0.10"
