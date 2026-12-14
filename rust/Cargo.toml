@@ -3,7 +3,8 @@ name = "monero-pq"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "the hybrid X25519 and ML-KEM-768 envelope of the monero library ecosystem, with the conformance vectors of the program"
+description = "the post-quantum envelope registry of the monero library ecosystem: six versioned entries from the hybrid x25519+ml-kem-768 start to the four-way combiner that adds hqc, with the universal test-vector corpus and the runner that judges every implementation"
+keywords = ["monero", "post-quantum", "ml-kem", "cryptography", "hybrid"]
 
 [dependencies]
 oqs = { version = "0.11", default-features = false, features = ["kems", "std", "hqc"] }
