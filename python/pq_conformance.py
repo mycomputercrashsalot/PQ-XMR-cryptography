@@ -19,7 +19,7 @@ import sys
 # the library of the c implementation, which the environment names or the default builds hold
 LIBRARY = os.environ.get(
     "MONERO_C_LIBRARY",
-    "/Users/SZhang/Desktop/workspace/others/PQ-XMR-cryptography/monero-c-pq-worktree/build/libmonero_c.dylib",
+    os.environ.get("MONERO_C_LIBRARY", "c/build/libmonero_c_pq.so"),
 )
 
 MONERO_OK = 0

@@ -84,7 +84,7 @@ class MoneroPq {
   factory MoneroPq({String? libraryPath}) {
     final path = libraryPath ??
         Platform.environment['MONERO_C_LIBRARY'] ??
-        '/Users/SZhang/Desktop/workspace/others/PQ-XMR-cryptography/monero-c-pq-worktree/build/libmonero_c.dylib';
+        Platform.environment['MONERO_C_LIBRARY'] ?? 'c/build/libmonero_c_pq.so';
     return MoneroPq._(DynamicLibrary.open(path));
   }
 

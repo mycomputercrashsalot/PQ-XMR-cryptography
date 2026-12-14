@@ -9,19 +9,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --manifest-path rust/Cargo.toml
+      # the pinned toolchain: the version the differential was run under; a newer
+      # rustc breaks oqs-sys's const evaluation (the 1_usize - 88_usize overflow)
+      - run: rustup toolchain install 1.100.0 --profile minimal
+      - run: cargo +1.100.0 test --manifest-path rust/Cargo.toml
+
   python:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: python python/pq_conformance.py --self-check || python python/pq_conformance.py
+      - name: build liboqs 0.16.0 from the pinned tarball
+        run: |
+          curl -sL https://github.com/open-quantum-safe/liboqs/archive/refs/tags/0.16.0.tar.gz -o /tmp/liboqs.tar.gz
+          echo "162d5b510518ee5f285f82fa1f16402a885176e818bf1b1a4c3c91c9a2f01eae  /tmp/liboqs.tar.gz" | sha256sum -c -
+          tar xzf /tmp/liboqs.tar.gz -C /tmp
+          cmake -S /tmp/liboqs-0.16.0 -B /tmp/liboqs-build \
+            -DOQS_ENABLE_KEM_HQC=ON -DOQS_ENABLE_KEM_ML_KEM=ON \
+            -DOQS_BUILD_ONLY_LIB=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/liboqs-build -j4
+      - name: build the pq library
+        run: bash c/build.sh /tmp/liboqs-build/include /tmp/liboqs-build/lib
+      - name: run the conformance runner
+        run: MONERO_C_LIBRARY=$GITHUB_WORKSPACE/c/build/libmonero_c_pq.so python python/pq_conformance.py
+
   kotlin:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '21' }
       - run: echo "the kotlin family runs in the monero-kotlin fork's own ci, where the gradle rig lives"
