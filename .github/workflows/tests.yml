@@ -6,11 +6,14 @@ on:
 
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    # the environment the rust differential was run under: the macOS arm64 host with the
+    # command-line tools' libclang, where the vendored liboqs 0.13.0 bindings resolve
+    # fully. the linux runner's libclang emits the OQS_SIG struct opaque and the layout
+    # assertions underflow at const-eval
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      # the pinned toolchain: the version the differential was run under; a newer
-      # rustc breaks oqs-sys's const evaluation (the 1_usize - 88_usize overflow)
+      # the pinned toolchain: the version the differential was run under
       - run: rustup toolchain install 1.100.0 --profile minimal
       - run: cargo +1.100.0 test --manifest-path rust/Cargo.toml
 
