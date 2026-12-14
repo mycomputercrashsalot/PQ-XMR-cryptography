@@ -5,7 +5,7 @@
 //! here as the axiom it is, not proven: this module encodes what rests on what, so the
 //! day the extraction runs, the statement is already in the shape the prover wants.
 //!
-//! The three folds the wave-11 decision record names, encoded:
+//! The three folds the shared-salt decision record names, encoded:
 //! 1. The IKM length separation: the pair's sixty-four bytes, the triple's ninety-six,
 //!    the quad's one-twelve (this lane's round-3 hqc holds sixty-four, the C lane's
 //!    round-4 thirty-two -- the shapes named per lane).
@@ -64,7 +64,7 @@ pub fn aad_shape(version: u8, aad: &[u8] /* , ...the public fields */) -> Vec<u8
 }
 
 /// The injectivity of the aad's shape: no two (version, aad) pairs bind the same bytes.
-/// The collision the red team executed against the bare concatenation cannot happen here,
+/// The collision a bare concatenation allows cannot happen here,
 /// and this function is the machine's check of that fact.
 pub fn aad_shape_injective(first: (u8, &[u8]), second: (u8, &[u8])) -> bool {
     let a = aad_shape(first.0, first.1);
@@ -98,7 +98,7 @@ mod tests {
 
     #[test]
     fn the_aad_shape_is_injective() {
-        // the delimiter confusion the red team executed: {0x02} under one version against
+        // the delimiter confusion the length prefix closes: {0x02} under one version against
         // the empty aad under another must not collide
         assert!(aad_shape_injective((0x01, &[0x02]), (0x01, &[0x02])));
         assert!(aad_shape_injective((0x01, &[0x02]), (0x03, &[])));

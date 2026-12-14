@@ -49,7 +49,7 @@ The envelope is the version byte, then four fields, each behind a four-byte big-
 the X.509 encoding of the ephemeral X25519 public key, the ML-KEM-768 ciphertext of 1088 bytes,
 the GCM nonce of 12 bytes, and the sealed payload with its 16-byte tag appended. The GCM's
 authenticated data binds, in order, the version byte, the caller's aad, the ephemeral public
-key, and the PQ ciphertext (or ciphertexts) — the version byte joined in the deep review's
+key, and the PQ ciphertext (or ciphertexts) — the version byte joined in the
 phase 0.1, so the registry's selector is authenticated in every core envelope's tag and not
 only in the authenticated entry's transcript. The derivation's
 salt is `MoneroPq-Hybrid-Envelope-v1`, its info the associated data the caller names, its input
@@ -215,7 +215,7 @@ machine: keygen 88.6 ms, **sign 643.0 ms (sd 20.6), verify 0.7 ms (sd 0.0)**. Th
 the design: signing is a ceremony you hold rarely, verification is a check everyone runs. The
 slow suite is a fact the runner records, not a reason to skip -- the corpus takes under a
 minute of signing and verifies in milliseconds. (An earlier draft of this table carried
-unwarmed first-round numbers, 133.3/1510.9/1.0; the wave-3 red team caught that the receipt
+unwarmed first-round numbers, 133.3/1510.9/1.0; the review caught that the receipt
 did not reproduce, and the executable receipt replaced it. The lesson is in the receipts
 discipline: a number without the code that measured it is a memory, not a receipt.)
 
@@ -263,7 +263,7 @@ messages derive from the entry's index through SHA-256, replayed through Bouncy 
 own deterministic SLH-DSA keygen. The same seed must answer the same key pair in any
 implementation that holds the same key-derivation convention (BC's), which is a weaker
 portability claim than a standard's -- the vectors' provenance names it, and the process
-red team flagged the earlier draft's FIPS 205 naming, which the generation path does not
+the review flagged the earlier draft's naming, which the generation path does not
 actually follow. The signature must verify under the public key the entry carries. The provenance of every entry names
 this plainly -- the NIST ACVP suite for SLH-DSA sits behind the demo-server registration and
 arrives with the ACVP conformance track, and until then the fixed-seed corpus is the runner's
@@ -452,10 +452,10 @@ recipients' wraps are bytes it never touches -- so tampering one recipient's wra
 break another's open, and a recipient's open reveals nothing about the other recipients'
 keys. The wrap key is unique per recipient per envelope for an *honest* sender (a fresh KEM
 secret every seal), so the fixed wrap nonce's uniqueness holds by construction, not by
-counting -- the honest-sender scope the broad crypto red team asked to have named. A sender
+counting -- the honest-sender scope the review asked to have named. A sender
 whose randomness repeats can produce two wraps under one key and one nonce, and nothing in
 the format detects it; the mitigation is the sender's own randomness discipline; the per-shape
-domains would narrow the blast radius further, and the wave-11 decision record keeps the
+domains would narrow the blast radius further, and the decision record keeps the
 shared salt for this shipped shape -- the forward discipline, not a migration. (A
 wrap spliced between envelopes opens at its own GCM layer only when the associated data
 matches; it is the payload seal that fails, and the phrase "does not open" means the whole
@@ -586,7 +586,7 @@ family's use of it never repeats or degenerates on this machine.
 The C fleet's eight test binaries hold three clean passes and one named absence:
 
 - **AddressSanitizer**: 8/8 ctests green, no reports -- no overflow, no use-after-free, no
-  leak on any PQ path (the red team's independent ASAN run of the liboqs differential
+  leak on any PQ path (the independent ASAN run of the liboqs differential
   agrees).
 - **UndefinedBehaviorSanitizer**: 8/8 ctests green, no runtime errors -- no undefined
   behavior in the C, the C++, or the PQClean paths.
@@ -623,7 +623,7 @@ and before the registry freezes is exactly when that trade reads worst -- the fr
 pin the churn, not the gain. The question this section records as closed: no versioned
 migration of the shipped shapes' derivation domains will land. The discipline applies
 forward only -- every new entry takes its own domain from its first seal, as the quad's
-own salt began -- and if the barrier's proof ever breaks (the wave-12 watch names the
+own salt began -- and if the barrier's proof ever breaks (the trigger watch names the
 evidence bar), the response is a new entry under a new domain, never a migration of the
 shipped ones.
 
@@ -647,10 +647,10 @@ What would move the default suite, and what the family does when it happens:
   release, the key compromise) hold the procedure; each names the digest to compare against
   `SUPPLY-CHAIN-DIGESTS.md` at the wave boundary.
 
-## The suite list's check order (the round-two red team's timing note)
+## The suite list's check order 
 
 The version check in `decryptWithSuites` answers before any cryptography runs, while a
-binding mismatch pays the full ML-KEM + HKDF + GCM path — a timing difference the red team
+binding mismatch pays the full ML-KEM + HKDF + GCM path — a timing difference the review
 named. The note this file records: the version check belongs to the parse class, the same
 class as the length checks, and the file's own timing discipline (the deep failures within
 two percent of each other, the parse class outside it) already covers the distinction. The
@@ -660,7 +660,7 @@ threat model has always held.
 ## The combiner analysis (move D's research receipt)
 
 What the shipped combiner rests on, what a robust combiner would add, and the cost of the
-upgrade — written as the decision record the wave-12 trigger needs, before anything
+upgrade — written as the decision record the trigger needs, before anything
 triggers it.
 
 ### What rests on what today
@@ -702,7 +702,7 @@ entry, old envelopes open forever.
 ### The decision
 
 Stay with the concatenation-into-HKDF for every shipped entry. The robust combiner is the
-response shape if the concatenation's proof gap ever becomes an attack — the wave-12
+response shape if the concatenation's proof gap ever becomes an attack — the watch
 trigger watch names the evidence bar (a practical break, published and reproduced, not an
 announcement) — and the cost receipt above is the plan for that day: a new entry, the
 salt domain separating it from everything shipped, the corpus growing its fixtures, the

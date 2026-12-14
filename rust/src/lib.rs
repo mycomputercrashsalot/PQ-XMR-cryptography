@@ -159,7 +159,7 @@ pub fn encrypt(
     let nonce_bytes = random_nonce(&mut *rng);
     let cipher = Aes256Gcm::new(Key::<Aes256Gcm>::from_slice(&session_key[..]));
     // the version byte joins the authentication: the registry binds its own selector into
-    // every core envelope's tag, the consistency the deep review's phase 0.1 asks
+    // every core envelope's tag
     let mut authenticated = Vec::with_capacity(1 + aad.len() + ephemeral_public_bytes.len() + pq_ciphertext.as_slice().len());
     authenticated.push(VERSION);
     authenticated.extend_from_slice(aad);
@@ -767,7 +767,7 @@ pub fn encrypt_triple(
     // the seal: AES-256-GCM over the payload, the associated data covering all the public parts
     let ephemeral_bytes = wrap_spki(ephemeral_public.as_bytes());
     // the version byte joins the authentication: the registry binds its own selector into
-    // every core envelope's tag, the consistency the deep review's phase 0.1 asks
+    // every core envelope's tag
     let mut gcm_aad = Vec::with_capacity(1 + aad.len() + ephemeral_bytes.len() + ct768.as_slice().len() + ct1024.as_slice().len());
     gcm_aad.push(TRIPLE_VERSION);
     gcm_aad.extend_from_slice(aad);

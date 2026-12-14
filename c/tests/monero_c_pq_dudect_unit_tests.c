@@ -98,7 +98,7 @@ static void test_the_decapsulation_is_constant_time_over_the_secret_key(void) {
   // per pair, so the order effect (whatever the first measurement of a pair carries) lands
   // on both classes equally and cancels across the rounds. a design that flipped the
   // difference's sign would cancel the class signal itself, and the battery would hear
-  // nothing -- the wave-5 red team broke exactly that, and this is the repair
+  // nothing -- this is the repair of exactly that
   double* differences = malloc(sizeof(double) * DUDUCT_ROUNDS);
   for (int i = 0; i < DUDUCT_ROUNDS; i++) {
     int k = i % POOL;
@@ -106,7 +106,7 @@ static void test_the_decapsulation_is_constant_time_over_the_secret_key(void) {
     // own ciphertext, the random class pairs key k with the ciphertext of the NEXT key --
     // a wrong ciphertext, still the rejection path, but a different buffer each round.
     // the earlier design held the random class on one fixed ciphertext while the valid
-    // class cycled sixteen, and the claims audit caught the memory asymmetry answering
+    // class cycled sixteen, and the audit caught the memory asymmetry answering
     // as a class signal (t = -5.42 on one run of three)
     int wrong = (k + 1) % POOL;
     uint64_t valid_time, random_time;

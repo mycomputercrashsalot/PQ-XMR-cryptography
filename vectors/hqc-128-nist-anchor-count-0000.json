@@ -12,6 +12,6 @@
   },
   "provenance": {
     "source": "the liboqs 0.16.0 kat runner's deterministic output (HQC-1, count 0), the seed 9EF877FDDBE8891C6E4E79EAF022E563DEFACA6B152161B9A423E8FE96A403E774B2D352CF74C934069C9DE74757F505",
-    "note": "the digest of this single-entry output pins to liboqs's recorded submission-derived expectation (sha256 0f1f4fd014b32492ec6490d2ad9e9f75ccc0c2b27d72f34918c7f73f9698c2e4, the kats.json HQC-1 single value) -- the NIST anchor the move-one red team asked for, so the fifth family's hqc leg is not validated only by its own captured pairs"
+    "note": "the digest of this single-entry output pins to liboqs's recorded submission-derived expectation (sha256 0f1f4fd014b32492ec6490d2ad9e9f75ccc0c2b27d72f34918c7f73f9698c2e4, the kats.json HQC-1 single value) -- the NIST anchor, so the fifth family's hqc leg is not validated only by its own captured pairs"
   }
 }
