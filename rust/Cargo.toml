@@ -5,6 +5,8 @@ edition = "2021"
 license = "MIT"
 description = "the post-quantum envelope registry of the monero library ecosystem: six versioned entries from the hybrid x25519+ml-kem-768 start to the four-way combiner that adds hqc, with the universal test-vector corpus and the runner that judges every implementation"
 keywords = ["monero", "post-quantum", "ml-kem", "cryptography", "hybrid"]
+repository = "https://github.com/mycomputercrashsalot/PQ-XMR-cryptography"
+readme = "../README.md"
 
 [dependencies]
 # the sigs feature keeps the OQS_SIG type fully resolved in the generated bindings;
