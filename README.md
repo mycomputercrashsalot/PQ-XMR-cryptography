@@ -28,6 +28,12 @@ the entry alone, so no derivation of another shape replays into it. every failur
 uniform rejection. a reader that meets an unknown version answers the same failure, so entries
 land beside old ones without rewriting callers.
 
+the entries are envelope constructions, not a drop-in replacement for monero's diffie-hellman
+patterns: a kem cannot agree on a secret from public keys alone. the sender encapsulates and
+the recipient decapsulates, one-directional and async, which is the shape encrypting a wallet
+file, a seed backup, or a channel handshake needs. where a monero-shaped pattern needs a dh
+secret, the combiner entries keep the x25519 leg right beside the kem secrets in one derivation.
+
 ## the implementations
 
 four implementations hold the format, with nothing shared between their cryptography:
