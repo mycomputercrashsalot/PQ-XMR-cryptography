@@ -207,7 +207,10 @@ the artifacts that outlive key rotations: a corpus release, a policy statement, 
 provenance. The keys are thirty-two and sixty-four bytes, the signature is 7856, and the
 assumption is the hash function alone -- no lattice, no structured problem, only SHA-2's
 preimage and second-preimage resistance. That is the most conservative post-quantum assumption
-a signature can rest on today, and the doc prices it honestly.
+a signature can rest on today, and the doc prices it honestly. The signature covers the
+envelope bytes alone; the format byte that names what the envelope is sits outside that
+coverage by design -- the verifier reads it before it can verify, and any swap of the
+envelope's own bytes still fails the tag.
 
 The timing receipt, measured by the executable receipt the test suite holds
 (`MoneroPqAttestationTimingTest`), ten rounds, a forty-eight-byte message, warmed, this
