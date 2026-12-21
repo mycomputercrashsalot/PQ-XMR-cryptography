@@ -79,7 +79,7 @@ conformance level may pin the path, not just the answer.
 
 The envelope is the first entry of the algorithm registry that the conformance program builds on:
 a later suite — a stronger combiner, a different parameter set — lands as a registry entry with
-its own version byte and its own vectors, and the reader that meets a version it does not know
+its own version byte and its own vectors, and the reader that meets a version it does not know. the C abi ships four of the six entries — the multi-recipient and the reserved stay kotlin-side — and the C v1 accepts any parseable ephemeral length where the kotlin pins forty-four bytes, a divergence the kotlin reader enforces strictly
 answers the same uniform failure. Nothing about the migration rewrites the callers.
 
 ## The quantum assessment
@@ -164,7 +164,7 @@ four-byte length, and the derivation pours the three shared secrets into one HKD
 the format fixes: the 768, the 1024, the classical. The associated data covers the caller's
 binding and all three of the envelope's public parts.
 
-The security claim, said plainly: the envelope survives any two assumptions falling. The
+The security claim, said plainly: the envelope survives when any two of its distinct assumption families fall — the ml-kem entries share one module-lwe family, and every entry shares x25519, hkdf-sha256 and gcm. The
 attacker who breaks ML-KEM-768 -- a cryptanalytic advance against one lattice parameter set --
 still faces the 1024's category-5 lattice and the X25519 discrete log. The attacker with a
 quantum computer breaks X25519 but faces both lattices. The combiner's reduction: the session
@@ -378,7 +378,7 @@ Let HKDF's expand be modeled as a random oracle H. Then the session key
 
 is indistinguishable from uniform to any *passive* adversary that holds the three public
 keys, the envelope, and the oracle H, provided at least one Ki remains secure -- and the
-advantage is bounded by the sum of the advantages of the Kems that fall.
+advantage is bounded by the advantage of the single Kem that survives.
 
 **The proof shape (the game hops).**
 
@@ -417,7 +417,7 @@ a migrated domain, and the discipline applies forward only, as the quad's own sa
 derivation only, against a *passive* adversary: the recorded envelope, the public keys, and
 no oracle but H. The deployed reader answers an open-oracle (a caller who learns whether an
 envelope opened), and that game needs the KEMs' IND-CCA -- which the FO transform gives the
-lattice KEMs and which the hashed classical half inherits from the HKDF's extract -- so the
+lattice KEMs and which the classical half enters the HKDF raw, as the code does -- so the
 lemma's assumption is named per scheme in the form each scheme actually provides it. The
 GCM mode above the key, the authenticity of the second entry's signatures, and the side
 channels are outside the claim; they are measured, not proven. The lemma is stated in the
