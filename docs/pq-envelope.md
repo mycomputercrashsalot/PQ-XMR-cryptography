@@ -396,9 +396,9 @@ advantage is bounded by the advantage of the single Kem that survives.
 4. *The oracle closes it.* After the hops, K is H applied to an input holding at least one
    uniform, unpredictable thirty-two-byte block. The adversary's oracle queries cannot
    include this input (it cannot guess the uniform block with better than negligible
-   probability), so K is uniform in its view, and the total advantage is bounded by the sum
-   of the broken schemes' advantages -- the ones that hold contribute their own reductions'
-   bounds, and the sum is what the combiner costs an adversary who must beat them all.
+   probability), so K is uniform in its view, and the total advantage is bounded by the
+   surviving scheme's advantage -- the broken ones contribute only their own reductions'
+   overhead, and the bound an adversary must beat is the one scheme that still holds.
 
 **The derivation's shape across the registry's entries.** The first entry and the
 multi-recipient's wraps share one derivation function and one salt: the v4 wrap key is
