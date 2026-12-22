@@ -336,7 +336,10 @@ then.
   against the window's record and rejected if seen, a sequence below the window is a replay
   and is rejected. The floor never slides backward, so a recorded session's requests cannot
   be replayed once the channel has moved past them, and every rejection answers the channel's
-  own uniform failure.
+  own uniform failure. The window's state moves only after the tag verifies: the open path
+  checks the sequence tentatively, runs the authenticated decryption, and commits the floor
+  and the record only on success, so an injected sequence -- however high -- cannot advance
+  the floor or lock out honest traffic.
 - **The rekey cadence**: the channel rekeys every 2^20 messages or every hour, whichever
   comes first, the new keys derived through the same handshake over fresh ephemerals; the
   old keys are wiped. A session key from yesterday opens nothing from today, by construction.
