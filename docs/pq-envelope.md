@@ -411,12 +411,12 @@ advantage is bounded by the advantage of the single Kem that survives.
    overhead, and the bound an adversary must beat is the one scheme that still holds.
 
 **The derivation's shape across the registry's entries.** The first entry and the
-multi-recipient's wraps share one derivation function and one salt: the v4 wrap key is
-byte-for-byte the v1 session key as a function of the KEM secret, the classical secret, and
-the associated data. No practical break follows -- an attacker who holds an honest v4 wrap
-and crafts a v1 envelope with the matching parts cannot forge the GCM tag without the key,
-and the tag is the barrier -- but the barrier is the tag's authenticity, not a separation of
-the shapes' keys. The third entry's derivation differs by construction (its 96-byte
+multi-recipient's wraps share one derivation function and one salt, but the v4 wrap's info
+carries the shape's tag (`MoneroPq-Multi-Recipient-Wrap-v4`) ahead of the caller's
+associated data: the wrap key is never the v1 session key of the same KEM secret, classical
+secret, and associated data. The barrier between the shapes is the separation of their keys,
+not only the tag's authenticity -- the forbidden-attack keystream recovered from one shape's
+key opens nothing in the other. The third entry's derivation differs by construction (its 96-byte
 triple-secret IKM cannot equal a 64-byte v1 IKM as an HMAC input). The per-shape derivation
 domains -- a shape tag in the salt or the info, so v1 and v4 stop sharing a KDF -- were the
 wave-11 consideration, and the wave's decision record below keeps the shared salt for the
@@ -465,11 +465,14 @@ recipients' wraps are bytes it never touches -- so tampering one recipient's wra
 break another's open, and a recipient's open reveals nothing about the other recipients'
 keys. The wrap key is unique per recipient per envelope for an *honest* sender (a fresh KEM
 secret every seal), so the fixed wrap nonce's uniqueness holds by construction, not by
-counting -- the honest-sender scope the review asked to have named. A sender
-whose randomness repeats can produce two wraps under one key and one nonce, and nothing in
-the format detects it; the mitigation is the sender's own randomness discipline; the per-shape
-domains would narrow the blast radius further, and the decision record keeps the
-shared salt for this shipped shape -- the forward discipline, not a migration. (A
+counting -- the honest-sender scope the review asked to have named. The wrap nonce is
+not a public constant: it derives from the wrap key itself (`MoneroPq-Multi-Recipient-Nonce-v4`
+and the key through SHA-256, the first twelve bytes), unique with the key without RNG and
+without wire bytes. A sender whose randomness repeats can still produce two wraps under one
+key and one nonce -- the derivation follows the key -- and nothing in the format detects it;
+the mitigation is the sender's own randomness discipline. But the blast radius stays inside
+the wrap shape: the shapes' derivations are separate domains, so the recovered keystream
+opens no v1 envelope and nothing outside the wraps that share the repeated key. (A
 wrap spliced between envelopes opens at its own GCM layer only when the associated data
 matches; it is the payload seal that fails, and the phrase "does not open" means the whole
 open fails.)
