@@ -326,8 +326,9 @@ then.
   combiner, when the policy names it), sends the publics with the channel's own binding
   (`lws-channel-v1 || the wallet's view key hash || the server's name`), the server answers
   its halves, both sides derive the session key through the same HKDF the registry's entries
-  use, the channel's salt naming `lws-channel-v1` so no envelope key and no channel key can
-  be confused.
+  use -- the post-quantum secret poured first and the classical second, the registry's order
+  in every entry -- the channel's salt naming `lws-channel-v1` so no envelope key and no
+  channel key can be confused.
 - **The replay defense**: every request carries a sequence number bound into the channel's
   associated data. GCM catches modification, never repetition -- a bit-exact replay carries a
   valid tag, so the tag is not the defense. The server holds the highest sequence it has
@@ -336,13 +337,19 @@ then.
   against the window's record and rejected if seen, a sequence below the window is a replay
   and is rejected. The floor never slides backward, so a recorded session's requests cannot
   be replayed once the channel has moved past them, and every rejection answers the channel's
-  own uniform failure. The window's state moves only after the tag verifies: the open path
+  own uniform failure. The floor and the window belong to one epoch, not to the channel's
+  whole life: every handshake starts the next epoch, both sides counting the channel's
+  handshakes, the epoch's id rides in the associated data so no message crosses epochs even
+  if a key ever repeated, and the rekey's fresh handshake brings a fresh window with the
+  sequence from zero -- a floor held across epochs would refuse every post-rekey message. The window's state moves only after the tag verifies: the open path
   checks the sequence tentatively, runs the authenticated decryption, and commits the floor
   and the record only on success, so an injected sequence -- however high -- cannot advance
   the floor or lock out honest traffic.
-- **The rekey cadence**: the channel rekeys every 2^20 messages or every hour, whichever
-  comes first, the new keys derived through the same handshake over fresh ephemerals; the
-  old keys are wiped. A session key from yesterday opens nothing from today, by construction.
+- **The rekey cadence**: the message cadence is the channel's -- the seal refuses at 2^20
+  messages -- and the hour is the caller's policy on its own clock; the rekey itself is the
+  caller's fresh handshake over fresh ephemerals, which starts the next epoch: a fresh
+  session, a fresh window, the sequence from zero. The old keys are wiped. A session key
+  from yesterday opens nothing from today, by construction.
 - **The failure posture**: what a MITM sees (the handshake's publics, the lengths, the
   timings -- not the payload), what a recorded session is worth in ten years (nothing, while
   any one of the handshake's assumptions holds), and what the channel does not promise (the
