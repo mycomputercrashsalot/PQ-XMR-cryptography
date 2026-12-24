@@ -363,7 +363,13 @@ then.
   old key that arrive within the window after the rekey message are answered under the old
   key, and everything after the window is refused; the view-key-hash binding is *derived*,
   not traveled -- both sides hash the view key into the channel's associated data at the
-  handshake, so the binding never crosses the wire as a separable field.
+  handshake, so the binding never crosses the wire as a separable field. The hash is of the
+  wallet's private view key, and it is a value of the pair alone: the light-wallet model
+  hands the server the view key at registration, so the wallet and its server derive the
+  binding and no one else can. It is not public -- a hash of the public view key would bind
+  the session to nothing the wallet holds -- and it is the channel's authentication anchor:
+  the binding names the wallet the server registered, and a channel whose binding names
+  another wallet is not this wallet's channel.
 - **The client side implements behind a flag**; the server proposal goes to vtnerd only
   through Sean, with the spec as the offer.
 
