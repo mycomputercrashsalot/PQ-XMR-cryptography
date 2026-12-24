@@ -448,11 +448,15 @@ both signature checks and only the inner decrypt rejects. Every reader in this r
 opens the full envelope (the decrypt is the check), so the gap is closed in practice -- but
 a future verify-only API must bind the aad into the transcript or refuse to serve one, and
 that rule is recorded here before any such API exists. The same paragraph names the
-stripping shape: the v2 wrapper's inner field is a complete, valid v1 envelope, and because
-the registry never retires a reader, a recipient who is handed the unwrapped inner envelope
-opens it with the sender's authentication silently gone -- which is exactly what the second
-entry exists to close. A v2-aware consumer checks the version byte before choosing the
-reader; a consumer that cannot check versions must not accept envelopes from strangers.
+stripping shape: the v2 wrapper's inner field is a complete v1-shaped envelope, and a
+recipient handed the unwrapped inner envelope would open it with the sender's
+authentication silently gone -- which is exactly what the second entry exists to close. The
+inner envelope's derivation carries the authenticated shape's own context
+(`MoneroPq-Authenticated-Inner` ahead of the caller's associated data), so the inner is
+never a valid standalone envelope of the first entry: the stripped wrapper does not open in
+the v1 reader, the downgrade dies at the tag, and the registry's never-retire rule costs
+nothing. A consumer that cannot check versions still must not accept envelopes from
+strangers -- but no longer needs the version check to survive this attack.
 
 ## The real-world shapes: the multi-recipient envelope and the rotation drill
 
